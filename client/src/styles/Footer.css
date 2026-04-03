@@ -1,0 +1,19 @@
+.footer {
+  margin-top: auto;
+  background-color: #1f2937;
+  color: #ffffff;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 13px;
+}
+
+/* Make layout fill full height */
+.layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout-content {
+  flex: 1;
+}

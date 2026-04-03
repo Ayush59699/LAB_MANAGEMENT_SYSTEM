@@ -1,0 +1,73 @@
+.booking-page {
+  padding: 30px;
+  min-height: 100vh;
+  background: #f9fafb;
+}
+
+.booking-page h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1f2937;
+}
+
+/* Empty state */
+.empty-text {
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Grid */
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Booking card */
+.booking-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.booking-card h3 {
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.booking-card p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+/* Status */
+.status {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.booked {
+  color: #16a34a;
+}
+
+.cancelled {
+  color: #dc2626;
+}
+
+/* Cancel button */
+.cancel-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cancel-btn:hover {
+  background: #b91c1c;
+}

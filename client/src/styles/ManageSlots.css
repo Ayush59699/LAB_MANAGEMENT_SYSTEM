@@ -1,0 +1,76 @@
+
+
+
+.manage-slot-page {
+  padding: 30px;
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+/* Page title */
+.manage-slot-page h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1f2937;
+}
+
+/* Empty state text */
+.manage-slot-page p {
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Table */
+.slot-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden; /* ensures rounded corners work */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Table header */
+.slot-table thead {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.slot-table th {
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Table body */
+.slot-table td {
+  padding: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: #374151;
+}
+
+/* Row separation */
+.slot-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.slot-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Hover effect */
+.slot-table tbody tr:hover {
+  background-color: #f3f4f6;
+}
+
+/* Responsive safety */
+@media (max-width: 768px) {
+  .slot-table th,
+  .slot-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
