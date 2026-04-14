@@ -12,7 +12,7 @@ export default function Navbar() {
 
     return (
         <header className="header-bar">
-            <div className="font-semibold text-lg text-gray-800">SJT 119 Lab Booking</div>
+            <div className="font-semibold text-lg text-gray-800">VIT Lab Management System</div>
             <div className="flex items-center space-x-4">
                 <span className="text-sm text-gray-600">{user?.name} ({user?.vitId})</span>
                 <button 

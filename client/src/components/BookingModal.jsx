@@ -34,7 +34,7 @@ export default function BookingModal({ slot, onClose, onSuccess }) {
                 <h3 className="text-xl font-bold mb-4 text-blue-primary">Book Lab Slot</h3>
                 
                 <div className="bg-blue-50 p-4 rounded-md mb-6 border border-blue-100 space-y-2 text-sm text-blue-900">
-                    <p><span className="font-semibold">Lab:</span> SJT 119 - Programming Languages Lab</p>
+                    <p><span className="font-semibold">Lab:</span> {slot.labId?.labCode || 'Loading...'} - {slot.labId?.labName || 'Laboratory'}</p>
                     <p><span className="font-semibold">Time:</span> {slot.dayOfWeek}, {slot.startTime}–{slot.endTime}</p>
                     <p><span className="font-semibold">Slot Code:</span> {slot.slotCode} ({slot.maxCapacity - slot.bookedCount} seats available)</p>
                 </div>
@@ -46,7 +46,7 @@ export default function BookingModal({ slot, onClose, onSuccess }) {
                             rows="3"
                             value={notes}
                             onChange={e => setNotes(e.target.value)}
-                            placeholder="E.g., Practice for DA, Project work..."
+                            placeholder="E.g., Free session for DA, Project work..."
                             className="form-input"
                         />
                     </div>

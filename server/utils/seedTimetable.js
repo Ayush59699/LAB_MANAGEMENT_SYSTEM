@@ -72,7 +72,7 @@ const seed = async () => {
         await User.deleteMany();
         await TimeSlot.deleteMany();
 
-        // 1. Create Lab
+        //  Create Lab
         const lab = new Lab({
             labCode: "SJT119",
             labName: "Programming Languages Lab",
@@ -84,7 +84,7 @@ const seed = async () => {
         });
         await lab.save();
 
-        // 2. Create Users (Hardcoded Plain Text Passwords)
+        //  Create Users
         const admin = new User({
             name: "Lab Admin", vitId: "ADMIN001", email: "admin@vit.ac.in", password: "admin123", role: "admin", department: "SITE"
         });
@@ -92,11 +92,11 @@ const seed = async () => {
             name: "Prof. John", vitId: "TEACHER001", email: "john.prof@vit.ac.in", password: "teacher123", role: "teacher", department: "SCOPE"
         });
         const student = new User({
-            name: "Test Student", vitId: "25MCA0163", email: "student@vit.ac.in", password: "student123", role: "student", department: "MCA"
+            name: "Test Student", vitId: "25MCA0152", email: "student@vit.ac.in", password: "student123", role: "student", department: "MCA"
         });
         await User.insertMany([admin, teacher, student]);
 
-        // 3. Seed Timetable for current week
+        //  Seed Timetable for current week
         const today = new Date();
         const firstDay = today.getDate() - today.getDay() + 1; // Monday
 

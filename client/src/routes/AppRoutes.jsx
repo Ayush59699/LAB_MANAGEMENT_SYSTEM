@@ -4,6 +4,7 @@ import Login from "../pages/auth/Login";
 import ProtectedRoute from "./ProtectedRoute";
 import Layout from "../components/layout/Layout";
 import StudentDashboard from "../pages/dashboard/StudentDashboard";
+import Register from "../pages/auth/Register";
 import MyBookings from "../pages/bookings/MyBookings";
 import AdminDashboard from "../pages/dashboard/AdminDashboard";
 import TeacherDashboard from "../pages/dashboard/TeacherDashboard";
@@ -13,6 +14,7 @@ export default function AppRoutes() {
     return (
         <Routes>
             <Route path="/" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
             {/* STUDENT ROUTES */}
             <Route element={<ProtectedRoute roles={['student']} />}>

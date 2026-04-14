@@ -72,7 +72,10 @@ export default function TeacherDashboard() {
                                                         <div className="text-xs text-gray-500">{b.studentId?.vitId}</div>
                                                     </td>
                                                     <td>
-                                                        {b.slotId?.slotCode} <br/><span className="text-xs text-gray-500">{b.slotId?.dayOfWeek}</span>
+                                                        <div className="font-medium text-gray-900">
+                                                            {b.slotId?.labId?.labCode || 'Legacy'} • {b.slotId?.slotCode}
+                                                        </div>
+                                                        <div className="text-xs text-gray-500">{b.slotId?.dayOfWeek}</div>
                                                     </td>
                                                     <td className="text-gray-600">{new Date(b.bookingTime).toLocaleDateString()}</td>
                                                     <td>

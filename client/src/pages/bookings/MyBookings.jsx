@@ -65,7 +65,9 @@ export default function MyBookings() {
                         ) : bookings.map((b) => (
                             <tr key={b._id} className="hover">
                                 <td>
-                                    <div className="font-semibold text-gray-900">{b.slotId?.slotCode}</div>
+                                    <div className="font-semibold text-gray-900">
+                                        {b.slotId?.labId?.labCode || 'Legacy'} • {b.slotId?.slotCode}
+                                    </div>
                                     <div className="text-xs text-gray-500">{b.slotId?.dayOfWeek}, {b.slotId?.startTime}</div>
                                 </td>
                                 <td>

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { toast } from 'react-hot-toast';
+import './Login.css';
 
 export default function Login() {
   const [vitId, setVitId] = useState('');
@@ -23,40 +24,101 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="max-w-md w-full bg-white rounded-lg shadow-md p-8">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-blue-primary">VIT - SJT 119</h2>
-          <p className="text-gray-500 mt-2">Lab Slot Booking System</p>
+    <div className="login-root">
+      <div className="login-bg-grid" aria-hidden="true" />
+
+      <div className="login-card">
+
+        {/* ── Brand panel ── */}
+        <div className="login-brand">
+          <div className="login-brand-logo">
+            <span className="login-brand-ring" />
+            <span className="login-brand-initials">VL</span>
+          </div>
+          <h1 className="login-brand-name">
+            VIT&nbsp;<span className="login-brand-accent">LMS</span>
+          </h1>
+          <p className="login-brand-tagline">Smart Lab Management System</p>
+          <ul className="login-brand-features" aria-hidden="true">
+            <li>Lab scheduling &amp; booking</li>
+            <li>Attendance tracking</li>
+            <li>Real-time availability</li>
+          </ul>
         </div>
-        <form onSubmit={handleSubmit} className="flex flex-col space-y-6">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">VIT ID / Username</label>
-            <input 
-              type="text" 
-              required 
-              value={vitId}
-              onChange={(e) => setVitId(e.target.value)}
-              className="form-input"
-            />
+
+        {/* ── Form panel ── */}
+        <div className="login-form-panel">
+          <div className="login-form-header">
+            <h2 className="login-form-title">Welcome back</h2>
+            <p className="login-form-subtitle">Sign in to your account</p>
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-            <input 
-              type="password" 
-              required 
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="form-input"
-            />
-          </div>
-          <button 
-            type="submit" 
-            className="w-full btn btn-primary mt-4"
-          >
-            Sign In
-          </button>
-        </form>
+
+          <form onSubmit={handleSubmit} className="login-form" noValidate>
+
+            <div className="login-field">
+              <label htmlFor="vitId" className="login-label">
+                VIT ID / Username
+              </label>
+              <input
+                id="vitId"
+                type="text"
+                required
+                placeholder="21BCE0000"
+                value={vitId}
+                onChange={(e) => setVitId(e.target.value)}
+                className="login-input"
+                autoComplete="username"
+                spellCheck={false}
+              />
+            </div>
+
+            <div className="login-field">
+              <div className="login-label-row">
+                <label htmlFor="password" className="login-label">
+                  Password
+                </label>
+              </div>
+              <input
+                id="password"
+                type="password"
+                required
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="login-input"
+                autoComplete="current-password"
+              />
+            </div>
+
+            <button type="submit" className="login-btn">
+              Sign in
+              <svg
+                className="login-btn-icon"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 10h12M11 5l5 5-5 5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <p className="login-footer-text">
+              No account yet?{' '}
+              <Link to="/register" className="login-link">
+                Create student account
+              </Link>
+            </p>
+
+          </form>
+        </div>
+
       </div>
     </div>
   );

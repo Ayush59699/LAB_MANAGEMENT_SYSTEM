@@ -4,10 +4,12 @@ const api = axios.create({
   baseURL: '/api'
 });
 
-// Add a request interceptor
+// Add a request interceptor: attaches user-id header to every request.
+// runs before every req, Now instead of: axios.get('/api/bookings')
+// do : api.get('/bookings')
+
 api.interceptors.request.use(
   (config) => {
-    // We are no longer using JWTs, just a simple userId session
     const userId = window.localStorage.getItem('userId');
     if (userId) {
       config.headers['user-id'] = userId;

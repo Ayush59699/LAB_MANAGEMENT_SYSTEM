@@ -1,7 +1,6 @@
 const Booking = require('../models/Booking');
 const TimeSlot = require('../models/TimeSlot');
 
-// @route   POST api/bookings
 exports.createBooking = async (req, res) => {
     try {
         const { slotId, notes } = req.body;
@@ -10,15 +9,15 @@ exports.createBooking = async (req, res) => {
         // Check if slot exists and is open
         const slot = await TimeSlot.findById(slotId);
         if (!slot) return res.status(404).json({ msg: 'Slot not found' });
-        
+
         if (slot.isHardcoded || slot.status === 'full') {
             return res.status(400).json({ msg: 'This slot cannot be booked' });
         }
 
         // Check for existing booking
         const existingBooking = await Booking.findOne({
-            slotId, 
-            studentId, 
+            slotId,
+            studentId,
             bookingStatus: { $in: ['pending', 'confirmed'] }
         });
 
@@ -33,6 +32,9 @@ exports.createBooking = async (req, res) => {
         });
 
         await newBooking.save();
+
+        console.log(`[BOOKING-ACTION] Student ${studentId} requested slot ${slotId} (${slot.slotCode}) for ${slot.dayOfWeek}`);
+
         res.json(newBooking);
     } catch (err) {
         console.error(err.message);
@@ -40,12 +42,15 @@ exports.createBooking = async (req, res) => {
     }
 };
 
-// @route   GET api/bookings/my
+
 exports.getMyBookings = async (req, res) => {
     try {
         const bookings = await Booking.find({ studentId: req.user.id })
-                                      .populate('slotId')
-                                      .sort({ bookingTime: -1 });
+            .populate({
+                path: 'slotId',
+                populate: { path: 'labId', select: 'labCode labName' }
+            })
+            .sort({ bookingTime: -1 });
         res.json(bookings);
     } catch (err) {
         console.error(err.message);
@@ -53,10 +58,10 @@ exports.getMyBookings = async (req, res) => {
     }
 };
 
-// @route   DELETE api/bookings/:id
 exports.cancelBooking = async (req, res) => {
     try {
-        const booking = await Booking.findById(req.params.id);
+        const bid = req.params.id;
+        const booking = await Booking.findById(bid);
         if (!booking) return res.status(404).json({ msg: 'Booking not found' });
 
         if (booking.studentId.toString() !== req.user.id) {
@@ -72,56 +77,54 @@ exports.cancelBooking = async (req, res) => {
                 await slot.save();
             }
         }
-
         booking.bookingStatus = 'cancelled';
+
         await booking.save();
-        
         res.json({ msg: 'Booking cancelled' });
-    } catch (err) {
+    }
+    catch (err) {
         console.error(err.message);
         res.status(500).send('Server Error');
     }
 };
 
-// --- ADMIN / TEACHER ROUTES ---
+// admin  routes
 
-// @route   GET api/bookings/all
 exports.getAllBookings = async (req, res) => {
     try {
         const bookings = await Booking.find()
-                            .populate('studentId', 'name vitId department')
-                            .populate('slotId', 'slotCode dayOfWeek startTime endTime courseTitle')
-                            .sort({ bookingTime: -1 });
+            .populate('studentId', 'name vitId department')
+            .populate({
+                path: 'slotId',
+                select: 'slotCode dayOfWeek startTime endTime courseTitle',
+                populate: { path: 'labId', select: 'labCode labName' }
+            })
+            .sort({ bookingTime: -1 });
 
-        // Debug: log the first booking's populate result
+        // Debug log the first booking's populate result
         if (bookings.length > 0) {
             const first = bookings[0];
-            console.log(`[GetAllBookings] Total: ${bookings.length}`);
-            console.log(`[GetAllBookings] Sample - studentId:`, first.studentId);
-            console.log(`[GetAllBookings] Sample - slotId:`, first.slotId);
         } else {
             console.log('[GetAllBookings] No bookings found in DB.');
         }
-
         res.json(bookings);
-    } catch (err) {
+    }
+    catch (err) {
         console.error(err.message);
         res.status(500).send('Server Error');
     }
 };
 
-// @route   PUT api/bookings/:id/approve
 exports.approveBooking = async (req, res) => {
     try {
-        const booking = await Booking.findById(req.params.id);
+        const bid = req.params.id;
+        const booking = await Booking.findById(bid);
         if (!booking) return res.status(404).json({ msg: 'Booking not found' });
-        
+
         if (booking.bookingStatus !== 'pending') {
             return res.status(400).json({ msg: 'Booking is not pending' });
         }
-
         const slot = await TimeSlot.findById(booking.slotId);
-        
         if (slot.bookedCount >= slot.maxCapacity) {
             return res.status(400).json({ msg: 'Slot is already at maximum capacity' });
         }
@@ -138,19 +141,21 @@ exports.approveBooking = async (req, res) => {
         await slot.save();
 
         res.json(booking);
-    } catch (err) {
+    }
+    catch (err) {
         console.error(err.message);
         res.status(500).send('Server Error');
     }
 };
 
-// @route   PUT api/bookings/:id/reject
+
 exports.rejectBooking = async (req, res) => {
     try {
-        const booking = await Booking.findById(req.params.id);
+        const bid = req.params.id;
+        const booking = await Booking.findById(bid);
         if (!booking) return res.status(404).json({ msg: 'Booking not found' });
 
-         if (booking.bookingStatus !== 'pending') {
+        if (booking.bookingStatus !== 'pending') {
             return res.status(400).json({ msg: 'Booking is not pending' });
         }
 
