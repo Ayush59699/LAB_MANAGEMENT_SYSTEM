@@ -40,14 +40,29 @@ export default function TimetableGrid({ labId, readOnly = false }) {
         return slots.find(s => s.dayOfWeek === day && s.startTime === TIME_PERIODS[periodIndex].start);
     };
 
+    const isPastSlot = (slot) => {
+        if (!slot || !slot.weekDate) return false;
+        const now = new Date();
+        const slotDate = new Date(slot.weekDate);
+        const [hours, minutes] = slot.startTime.split(':').map(Number);
+        slotDate.setHours(hours, minutes, 0, 0);
+        return now > slotDate;
+    };
+
     const getCellClass = (slot) => {
         if (!slot) return 'bg-slate-50/50 cursor-default';
+
+        // Check if slot is in the past
+        if (isPastSlot(slot)) {
+            return 'bg-slate-200 text-slate-300 cursor-not-allowed border-slate-300 opacity-60 grayscale';
+        }
+
         if (slot.isHardcoded) return 'bg-blue-primary text-white border-blue-primary shadow-sm';
         if (slot.status === 'full') return 'bg-red-600 text-white border-red-700 shadow-sm';
-        
+
         const remaining = slot.maxCapacity - slot.bookedCount;
         if (remaining > 0 && remaining < 10) return 'bg-amber-100 text-amber-800 cursor-pointer hover:bg-amber-200 shadow-sm';
-        
+
         return 'bg-green-600 text-white cursor-pointer hover:bg-green-700 transition-all shadow-md';
     };
 
@@ -87,9 +102,15 @@ export default function TimetableGrid({ labId, readOnly = false }) {
                                 {TIME_PERIODS.map((_, pIdx) => {
                                     const slot = getSlotForCell(day, pIdx);
                                     return (
-                                        <td 
-                                            key={pIdx} 
-                                            onClick={() => slot && !readOnly && slot.status !== 'full' && !slot.isHardcoded && setSelectedSlot(slot)}
+                                        <td
+                                            key={pIdx}
+                                            onClick={() => {
+                                                if (slot && !readOnly && slot.status !== 'full' && !slot.isHardcoded && !isPastSlot(slot)) {
+                                                    setSelectedSlot(slot);
+                                                } else if (isPastSlot(slot)) {
+                                                    toast.error("This slot has already passed");
+                                                }
+                                            }}
                                             className={`${getCellClass(slot)} p-4 rounded-2xl relative transition-all duration-300 group min-h-[100px] border border-transparent`}
                                         >
                                             {slot ? (
@@ -100,15 +121,17 @@ export default function TimetableGrid({ labId, readOnly = false }) {
                                                             <div className="w-2 h-2 rounded-full bg-white animate-pulse"></div>
                                                         )}
                                                     </div>
-                                                    
+
                                                     <div className="my-2">
                                                         <div className="text-xs font-extrabold leading-tight">
                                                             {slot.courseTitle === "FREE" ? "FREE SESSION" : slot.courseTitle}
                                                         </div>
                                                     </div>
-                                                    
+
                                                     <div className="mt-auto pt-2 border-t border-white/20">
-                                                        {slot.isHardcoded ? (
+                                                        {isPastSlot(slot) ? (
+                                                            <span className="text-[10px] font-bold opacity-70">CLOSED</span>
+                                                        ) : slot.isHardcoded ? (
                                                             <span className="text-[10px] font-bold opacity-70">CLASS SESSION</span>
                                                         ) : (
                                                             <span className="text-[10px] font-black uppercase">
@@ -132,9 +155,9 @@ export default function TimetableGrid({ labId, readOnly = false }) {
             </div>
 
             {selectedSlot && (
-                <BookingModal 
-                    slot={selectedSlot} 
-                    onClose={() => setSelectedSlot(null)} 
+                <BookingModal
+                    slot={selectedSlot}
+                    onClose={() => setSelectedSlot(null)}
                     onSuccess={() => {
                         setSelectedSlot(null);
                         fetchSlots();

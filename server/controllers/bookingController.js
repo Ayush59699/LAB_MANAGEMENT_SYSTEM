@@ -14,6 +14,16 @@ exports.createBooking = async (req, res) => {
             return res.status(400).json({ msg: 'This slot cannot be booked' });
         }
 
+        // Check if slot has already passed
+        const now = new Date();
+        const slotDate = new Date(slot.weekDate);
+        const [hours, minutes] = slot.startTime.split(':').map(Number);
+        slotDate.setHours(hours, minutes, 0, 0);
+
+        if (now > slotDate) {
+            return res.status(400).json({ msg: 'This slot has already passed. You cannot book past slots.' });
+        }
+
         // Check for existing booking
         const existingBooking = await Booking.findOne({
             slotId,

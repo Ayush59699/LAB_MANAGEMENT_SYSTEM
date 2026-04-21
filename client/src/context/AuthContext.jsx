@@ -27,14 +27,14 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (vitId, password) => {
         const res = await api.post('/auth/login', { vitId, password });
-        // Server now returns userId directly instead of JWT
+        // Server now returns userId
         localStorage.setItem('userId', res.data.userId);
-        
+
         // Fetch full user details after login using the new custom header
         const userRes = await api.get('/auth/me', {
             headers: { 'user-id': res.data.userId }
         });
-        
+
         setUser(userRes.data);
         return userRes.data;
     };
